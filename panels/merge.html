@@ -1,0 +1,17 @@
+<!-- Painel: Juntar -->
+<div id="panel-merge" class="tool-panel" style="display:none;">
+    <p class="hint">Use as setas <strong>↑</strong> e <strong>↓</strong> na lista acima para definir a
+        ordem final dos documentos.</p>
+    <div class="control-group">
+        <label class="title" for="mergeSeparator">Página separadora entre documentos:</label>
+        <select id="mergeSeparator">
+            <option value="none" selected>Nenhuma (juntar direto)</option>
+            <option value="blank">Inserir página em branco entre cada PDF</option>
+            <option value="cover">Inserir folha de rosto com o nome de cada arquivo</option>
+        </select>
+    </div>
+    <div class="control-group" id="coverPrefixWrap" style="display:none;">
+        <label class="title" for="coverPrefix">Prefixo da folha de rosto:</label>
+        <input type="text" id="coverPrefix" class="text-input" value="DOCUMENTO" placeholder="Ex: ANEXO / DOC." />
+    </div>
+</div>

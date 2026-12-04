@@ -1,0 +1,95 @@
+<!-- Painel: Assinar PDF -->
+<div id="panel-sign" class="tool-panel" style="display:none;">
+    <div class="control-group">
+        <label class="title">Modo de assinatura:</label>
+        <div style="display:flex; gap:16px; margin-bottom:10px;">
+            <label class="check-item">
+                <input type="radio" name="sigMode" value="draw" checked />
+                Desenhar na tela
+            </label>
+            <label class="check-item">
+                <input type="radio" name="sigMode" value="image" />
+                Enviar imagem (PNG / JPG)
+            </label>
+            <label class="check-item">
+                <input type="radio" name="sigMode" value="cert" />
+                Certificado Digital A1 (.pfx / .p12)
+            </label>
+        </div>
+
+        <!-- Modo 1: Desenhar -->
+        <div id="sigDrawWrap" class="sig-pad-wrap">
+            <canvas id="sigCanvas" width="460" height="130"></canvas>
+            <button type="button" class="icon-btn" id="btnClearSig" style="margin-top:6px;">Limpar
+                assinatura</button>
+        </div>
+
+        <!-- Modo 2: Imagem -->
+        <div id="sigImageWrap" style="display:none;">
+            <input type="file" id="sigImageInput" accept="image/*" class="text-input" />
+            <div id="sigImagePreviewBox"
+                style="display:none; margin-top:8px; padding:10px; background:#fff; border:1px solid #d1d1d6; border-radius:8px;">
+                <div
+                    style="text-align:center; background-image: linear-gradient(45deg, #eee 25%, transparent 25%), linear-gradient(-45deg, #eee 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #eee 75%), linear-gradient(-45deg, transparent 75%, #eee 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0; padding:8px; border-radius:6px;">
+                    <img id="sigImagePreview" alt="Prévia da assinatura" style="max-height:90px; max-width:100%;" />
+                </div>
+                <div
+                    style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                    <label class="check-item" style="font-size:0.85rem;">
+                        <input type="checkbox" id="sigRemoveBgCheck" checked />
+                        Remover fundo branco (deixar transparente)
+                    </label>
+                    <button type="button" class="icon-btn danger" id="btnRemoveSigImage">✕ Remover
+                        imagem</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modo 3: Certificado Digital A1 -->
+    <div id="sigCertWrap"
+        style="display:none; background:#fff; padding:12px; border:1px solid #d1d1d6; border-radius:8px;">
+        <div class="grid-2">
+            <div class="control-group">
+                <label class="title" for="pfxFileInput">Arquivo do Certificado (.pfx ou .p12):</label>
+                <input type="file" id="pfxFileInput" accept=".pfx,.p12" class="text-input" />
+            </div>
+            <div class="control-group">
+                <label class="title" for="pfxPasswordInput">Senha do Certificado:</label>
+                <input type="password" id="pfxPasswordInput" class="text-input" placeholder="Digite a senha" />
+            </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+            <div class="control-group">
+                <label class="title" for="certReasonInput">Motivo (opcional):</label>
+                <input type="text" id="certReasonInput" class="text-input" value="Assinado digitalmente" />
+            </div>
+            <div class="control-group">
+                <label class="title" for="certLocationInput">Localização (opcional):</label>
+                <input type="text" id="certLocationInput" class="text-input" placeholder="Ex: Limeira, SP" />
+            </div>
+        </div>
+    </div>
+    <div class="grid-2">
+        <div class="control-group">
+            <label class="title" for="signerName">Nome / Identificação do signatário:</label>
+            <input type="text" id="signerName" class="text-input" placeholder="Ex: João Silva - OAB/SP 000.000" />
+        </div>
+        <div class="control-group">
+            <label class="title" for="signPageTarget">Página para assinar:</label>
+            <select id="signPageTarget">
+                <option value="last">Última página</option>
+                <option value="first">Primeira página</option>
+                <option value="all">Todas as páginas (rubrica)</option>
+            </select>
+        </div>
+    </div>
+    <div class="control-group">
+        <label class="title" for="signPosition">Posição na página:</label>
+        <select id="signPosition">
+            <option value="bottom-right">Inferior Direita</option>
+            <option value="bottom-center" selected>Inferior Central</option>
+            <option value="bottom-left">Inferior Esquerda</option>
+        </select>
+    </div>
+</div>

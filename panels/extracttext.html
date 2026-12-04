@@ -1,0 +1,25 @@
+<!-- Painel: Extrair Texto -->
+<div id="panel-extracttext" class="tool-panel" style="display:none;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+    <label class="check-item">
+      <input type="checkbox" id="includePageMarkersCheck" checked />
+      Incluir separador de páginas (--- PÁGINA X ---)
+    </label>
+    <label class="check-item">
+      <input type="checkbox" id="autoDownloadTxtCheck" />
+      Baixar .txt automaticamente ao extrair
+    </label>
+  </div>
+
+  <div class="control-group" style="margin-bottom:8px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+      <label class="title" for="extractedTextArea" style="margin:0;">Texto extraído:</label>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="icon-btn" id="btnCopyExtractedText" disabled>📋 Copiar Texto</button>
+        <button type="button" class="icon-btn" id="btnDownloadExtractedTxt" disabled>💾 Baixar .txt</button>
+      </div>
+    </div>
+    <textarea id="extractedTextArea" class="text-input" rows="10" readonly placeholder="Selecione ou arraste um PDF acima para extrair o texto automaticamente..."></textarea>
+  </div>
+  <p id="textStatsInfo" class="hint" style="margin:0; font-size:0.85rem;"></p>
+</div>

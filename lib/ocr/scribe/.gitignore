@@ -1,0 +1,42 @@
+ignore
+.DS_Store
+.env
+.vscode
+.claude
+.tmp/
+node_modules/
+dev/debug
+cypress/downloads
+cypress/videos
+browserstack.json
+*.traineddata
+*.traineddata.gz
+log
+results
+**/screenshots
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+.vitest-attachments/
+**/__screenshots__/
+*.traineddata
+*.traineddata.gz
+settings.json
+tmp
+/build/
+/dist/
+mcp/mcp.log
+user-docs
+
+# scribe-ui
+# Leftover local build output of the removed Tauri shell. Delete the directory at will.
+scribe-ui/basic-viewer/tauri/
+scribe-ui/basic-viewer/electron/cache/
+scribe-ui/basic-viewer/electron/staging/
+scribe-ui/basic-viewer/electron/dist/
+scribe-ui/basic-viewer/vscode/staging/
+scribe-ui/basic-viewer/vscode/dist/
+
+# devtools
+/devtools/

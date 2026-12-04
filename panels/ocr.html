@@ -1,0 +1,25 @@
+<div id="panel-ocr" class="tool-panel" style="display:none;">
+  <div class="grid-2">
+    <div class="control-group">
+      <label class="title" for="ocrEngineSelect">Motor de Reconhecimento (OCR):</label>
+      <select id="ocrEngineSelect">
+        <option value="tesseract" selected>Tesseract.js v6 (SIMD • Rápido e Offline)</option>
+        <option value="scribe">Scribe.js (Foco em PDFs e Documentos)</option>
+        <option value="paddle">PaddleOCR ONNX (Fotos, Tabelas e Carimbos)</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label class="title" for="ocrLangSelect">Idioma do documento:</label>
+      <select id="ocrLangSelect">
+        <option value="por" selected>Português (Brasil)</option>
+        <option value="eng">Inglês</option>
+        <option value="spa">Espanhol</option>
+      </select>
+    </div>
+  </div>
+
+  <p id="ocrEngineHint" class="hint" style="margin-bottom:0;">
+    <strong>Tesseract.js v6:</strong> Gera a camada de texto pesquisável (<code>Ctrl + F</code>) nativamente usando WebAssembly SIMD local.
+  </p>
+</div>

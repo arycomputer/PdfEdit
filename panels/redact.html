@@ -1,0 +1,19 @@
+<div id="panel-redact" class="tool-panel" style="display:none;">
+  <div class="preview-toolbar">
+    <div class="nav-group">
+      <button type="button" class="icon-btn" id="btnRedactPrev">&lt;</button>
+      <span id="redactPageLabel">Página 0 de 0</span>
+      <button type="button" class="icon-btn" id="btnRedactNext">&gt;</button>
+    </div>
+    <div class="rotate-actions">
+      <span id="redactCountLabel" style="font-size:0.82rem; color:#6e6e73;"></span>
+      <button type="button" class="icon-btn" id="btnRedactUndo">↩ Desfazer tarja</button>
+      <button type="button" class="icon-btn danger" id="btnRedactClearPage">Limpar página</button>
+    </div>
+  </div>
+  <p class="hint" style="margin-bottom:8px;">Clique e arraste o mouse sobre os dados sensíveis para desenhar tarjas pretas permanentes.</p>
+  <div class="preview-box">
+    <canvas id="redactCanvas" style="display:none; cursor:crosshair; background:#fff; max-width:100%;"></canvas>
+    <p id="redactEmptyMsg" class="hint" style="margin:0;">Selecione um PDF acima para tarjar dados sensíveis.</p>
+  </div>
+</div>

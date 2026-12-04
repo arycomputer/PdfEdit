@@ -1,0 +1,26 @@
+<!-- Painel: Girar com Prévia -->
+<div id="panel-rotate" class="tool-panel" style="display:none;">
+    <div class="preview-toolbar">
+        <div class="nav-group">
+            <button type="button" class="icon-btn" id="btnPrevPage" title="Página anterior">&lt;</button>
+            <input type="number" id="currentPageInput" class="page-input" min="1" value="1" />
+            <span id="totalPagesLabel">de 0</span>
+            <button type="button" class="icon-btn" id="btnNextPage" title="Próxima página">&gt;</button>
+        </div>
+
+        <div class="rotate-actions">
+            <button type="button" class="icon-btn" id="btnRotateLeft" title="Girar 90° anti-horário">↺
+                -90°</button>
+            <button type="button" class="icon-btn" id="btnRotateRight" title="Girar 90° horário">↻
+                +90°</button>
+            <button type="button" class="icon-btn" id="btnRotateAllRight" title="Girar todas as páginas +90°">↻
+                Todas</button>
+        </div>
+    </div>
+
+    <div class="preview-box" id="previewBox">
+        <canvas id="pdfPreviewCanvas"></canvas>
+        <p id="previewEmptyMsg" class="hint" style="margin:0;">Selecione um PDF acima para visualizar e
+            girar as páginas.</p>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+<!-- Painel: Dividir por Tamanho (MB) -->
+<div id="panel-splitsize" class="tool-panel" style="display:none;">
+    <div class="control-group">
+        <label class="title" for="maxSizePreset">Tamanho máximo por arquivo:</label>
+        <select id="maxSizePreset">
+            <option value="1.5">1,5 MB (PJe / Sistemas antigos)</option>
+            <option value="3" selected>3,0 MB (Padrão PJe / e-SAJ)</option>
+            <option value="5">5,0 MB (Tribunais / E-mail)</option>
+            <option value="10">10,0 MB</option>
+            <option value="custom">Outro tamanho (digitar em MB)...</option>
+        </select>
+    </div>
+    <div class="control-group" id="customMaxSizeWrap" style="display:none;">
+        <label class="title" for="customMaxSizeInput">Digite o limite em MB:</label>
+        <input type="number" id="customMaxSizeInput" class="text-input" step="0.5" min="0.5" value="2.5" />
+    </div>
+    <p class="hint" style="margin-bottom:0;">O sistema ajusta automaticamente a qualidade para manter a
+        maior nitidez possível dentro do limite escolhido.</p>
+</div>

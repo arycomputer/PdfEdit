@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Suíte PDF Portátil</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- 1. Bibliotecas externas -->
+    <script src="lib/pdf-lib.min.js" defer></script>
+    <script src="lib/pdf.min.js" defer></script>
+    <script src="lib/jszip.min.js" defer></script>
+    <script src="lib/forge.min.js" defer></script>
+
+    <!-- OCR: Tesseract.js v6 -->
+    <script src="lib/ocr/tesseract/tesseract.min.js" defer></script>
+
+    <!-- OCR: Scribe.js -->
+    <!-- <script src="lib/ocr/scribe/scribe.js" defer></script> -->
+    <script type="module">
+        import scribe from "./lib/ocr/scribe/scribe.js";
+        window.scribe = scribe;
+    </script>
+    <!-- OCR: PaddleOCR ONNX -->
+    <script src="lib/ocr/paddle/onnxruntime-web/dist/ort.wasm.min.js" defer></script>
+    <script>
+        if (window.ort) {
+            ort.env.wasm.wasmPaths = "lib/ocr/paddle/onnxruntime-web/dist/";
+            ort.env.wasm.numThreads = 1;
+        }
+    </script>
+    <!-- <script type="module">
+    import Ocr from "./lib/ocr/paddle/index.min.js";
+    window.Ocr = Ocr;
+  </script> -->
+    <script src="lib/ocr/paddle/paddle.min.js" defer></script>
+    <script src="lib/ocr/scribe/scribe.js" defer></script>
+
+    <!-- 2. Configuração e Utilitários Base -->
+    <script src="js/config/tools.js" defer></script>
+    <script src="js/modules/pdf-utils.js" defer></script>
+
+    <!-- 3. Serviços de PDF -->
+    <script src="js/modules/pdf-services.js" defer></script>
+    <script src="js/modules/pdf-pages.js" defer></script>
+    <script src="js/modules/pdf-images.js" defer></script>
+    <script src="js/modules/pdf-split-size.js" defer></script>
+    <script src="js/modules/pdf-sign.js" defer></script>
+    <script src="js/modules/pdf-cert-sign.js" defer></script>
+    <script src="js/modules/pdf-text.js" defer></script>
+    <script src="js/modules/pdf-a4.js" defer></script>
+    <script src="js/modules/pdf-compare.js" defer></script>
+    <script src="js/modules/pdf-redact.js" defer></script>
+    <script src="js/modules/pdf-editor.js" defer></script>
+    <script src="js/modules/pdf-ocr.js" defer></script>
+    <script src="js/modules/ui-editor.js" defer></script>
+
+
+    <!-- 4. Interface e Executor -->
+    <script src="js/modules/ui-text.js" defer></script>
+    <script src="js/modules/ui-redact.js" defer></script>
+    <script src="js/modules/ui-compare.js" defer></script>
+    <script src="js/modules/ui-results.js" defer></script>
+    <script src="js/modules/ui-sign.js" defer></script>
+    <script src="js/modules/ui-thumbs.js" defer></script>
+    <script src="js/modules/ui-rotate.js" defer></script>
+    <script src="js/modules/ui-navigation.js" defer></script>
+    <script src="js/modules/ui-files.js" defer></script>
+    <script src="js/modules/ui-results.js" defer></script>
+    <script src="js/modules/tool-runner.js" defer></script>
+
+    <!-- 5. Orquestrador Principal (sempre por último) -->
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Tela de Carregamento -->
+    <div id="appLoader">
+        <div class="loader-spinner" id="loaderSpinner"></div>
+        <p id="loaderStatus">Carregando Suíte PDF...</p>
+    </div>
+
+    <div class="app-layout">
+        <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+        <!-- Barra Lateral -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h1>📄 Suíte PDF</h1>
+                <span class="badge">100% Offline • Local</span>
+            </div>
+
+            <nav class="sidebar-nav" id="toolMenu">
+            </nav>
+
+            <div class="sidebar-footer">
+                Processamento local no navegador.<br>Nenhum arquivo sai do seu computador.<br>Projeto desenvolvido po
+                AryTecnologia
+            </div>
+        </aside>
+
+        <!-- Área Principal -->
+        <main class="main-content">
+            <div class="workspace">
+                <!-- Cabeçalho dinâmico da ferramenta ativa (opcional, logo acima do dropzone) -->
+                <div class="tool-header">
+                    <div class="mobile-topbar">
+  <button type="button" id="btnToggleMenu" class="icon-btn" aria-label="Abrir menu">☰ Ferramentas</button>
+  <span class="mobile-brand">📄 Suíte PDF</span>
+</div>
+                    <h2 id="toolTitle">Otimizar PDF / Lote</h2>
+                    <p id="toolDesc" class="hint" style="margin:0;">Reduza o tamanho de um ou vários arquivos PDF
+                        mantendo a legibilidade.</p>
+                </div>
+                <div class="dropzone" id="dropzone">
+                    <strong>Arraste seus arquivos PDF aqui ou clique para selecionar</strong>
+                    <input type="file" id="fileInput" accept=".pdf,application/pdf" multiple style="display:none" />
+                </div>
+
+                <div class="list-header" id="listHeader" style="display: none;">
+                    <span id="fileCount">0 arquivo(s)</span>
+                    <button type="button" class="link-btn" id="btnClear">Limpar lista</button>
+                </div>
+                <div class="file-list" id="fileList"></div>
+
+                <!-- Onde ficavam os painéis -->
+                <div id="panels-container"></div>
+
+                <!-- Opções Globais -->
+                <div class="global-options" id="globalOptions" style="display:none;">
+                    <label class="check-item" id="stripMetaWrap">
+                        <input type="checkbox" id="stripMetaCheck" checked />
+                        Limpar metadados ocultos (Autor, Software, Datas)
+                    </label>
+                    <div class="control-group" id="renameWrap" style="margin-top:10px; margin-bottom:0;">
+                        <label class="title" for="outputName">Nome do arquivo final (opcional):</label>
+                        <input type="text" id="outputName" class="text-input"
+                            placeholder="Deixe vazio para usar o nome padrão" />
+                    </div>
+                </div>
+
+                <button class="primary" id="btnRun" disabled>Executar e Baixar</button>
+                <div class="stats" id="stats"></div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
