@@ -251,7 +251,8 @@
       'panels/redact.html',
       'panels/compare.html',
       'panels/editor.html',
-      'panels/ocr.html'
+      'panels/ocr.html',
+      'panels/unlock.html'
     ];
 
     const conteudos = await Promise.all(

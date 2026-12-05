@@ -174,6 +174,39 @@ window.SuitePDF.UiRedact = (() => {
     return redactionsMap;
   }
 
+  // Suporte a toque (Mobile / Tablet) para desenhar tarjas com o dedo
+  function forwardRedactTouch(touchEvent, mouseType) {
+    const touch = touchEvent.touches[0] || touchEvent.changedTouches[0];
+    if (!touch) return;
+    touchEvent.target.dispatchEvent(
+      new MouseEvent(mouseType, {
+        bubbles: true,
+        cancelable: true,
+        clientX: touch.clientX,
+        clientY: touch.clientY
+      })
+    );
+  }
+
+  document.addEventListener("touchstart", (e) => {
+    if (e.target?.id !== "redactCanvas") return;
+    e.preventDefault();
+    forwardRedactTouch(e, "mousedown");
+  }, { passive: false });
+
+  document.addEventListener("touchmove", (e) => {
+    if (e.target?.id !== "redactCanvas") return;
+    e.preventDefault();
+    forwardRedactTouch(e, "mousemove");
+  }, { passive: false });
+
+  document.addEventListener("touchend", (e) => {
+    if (e.target?.id !== "redactCanvas") return;
+    e.preventDefault();
+    forwardRedactTouch(e, "mouseup");
+  }, { passive: false });
+
+
   return { reset, loadFile, getRedactionsMap };
 })();
 

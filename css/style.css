@@ -1091,3 +1091,11 @@ canvas {
     gap: 10px;
   }
 }
+
+#editorCanvas,
+#redactCanvas,
+#sigCanvas {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}

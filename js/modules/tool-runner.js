@@ -77,6 +77,14 @@ window.SuitePDF.ToolRunner = (() => {
       }, setStatus);
     },
 
+    unlock: ([firstFile], opts, setStatus) => {
+      if (!window.PdfUnlock) throw new Error("Módulo pdf-unlock.js não carregado.");
+      return PdfUnlock.unlockPdf(firstFile, {
+        password: val("pdfUnlockPassword"),
+        ...opts
+      }, setStatus);
+    },
+
     extract: ([firstFile], opts, setStatus) =>
       PdfPages.rebuildPdfFromPageOrder(firstFile, UiThumbs.getKeptIndices(), opts, setStatus),
 

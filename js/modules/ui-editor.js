@@ -43,6 +43,50 @@ window.SuitePDF.UiEditor = (() => {
     };
   }
 
+  // =========================================================================
+  // SUPORTE A TOQUE (MOBILE / TABLET)
+  // =========================================================================
+  let lastTapTime = 0;
+
+  function forwardTouchAsMouse(touchEvent, mouseType) {
+    const touch = touchEvent.touches[0] || touchEvent.changedTouches[0];
+    if (!touch) return;
+    const simulated = new MouseEvent(mouseType, {
+      bubbles: true,
+      cancelable: true,
+      clientX: touch.clientX,
+      clientY: touch.clientY
+    });
+    touchEvent.target.dispatchEvent(simulated);
+  }
+
+  document.addEventListener("touchstart", (e) => {
+    if (e.target?.id !== "editorCanvas") return;
+    e.preventDefault();
+
+    const now = Date.now();
+    if (now - lastTapTime < 300) {
+      forwardTouchAsMouse(e, "dblclick");
+      lastTapTime = 0;
+      return;
+    }
+    lastTapTime = now;
+    forwardTouchAsMouse(e, "mousedown");
+  }, { passive: false });
+
+  document.addEventListener("touchmove", (e) => {
+    if (e.target?.id !== "editorCanvas") return;
+    e.preventDefault();
+    forwardTouchAsMouse(e, "mousemove");
+  }, { passive: false });
+
+  document.addEventListener("touchend", (e) => {
+    if (e.target?.id !== "editorCanvas") return;
+    e.preventDefault();
+    forwardTouchAsMouse(e, "mouseup");
+  }, { passive: false });
+
+
   function hitTest(pos, canvas) {
     const items = annotationsMap[currentPage] || [];
     for (let i = items.length - 1; i >= 0; i--) {
@@ -418,9 +462,6 @@ window.SuitePDF.UiEditor = (() => {
   function getAnnotationsMap() {
     return annotationsMap;
   }
-  //   return { reset, loadFile, getAnnotationsMap };
-  // })();
-  // window.UiEditor = window.SuitePDF.UiEditor;
 
   async function renderPage() {
     const { canvas, emptyMsg, pageLabel } = getEls();
@@ -479,7 +520,6 @@ window.SuitePDF.UiEditor = (() => {
     if (pageLabel) pageLabel.textContent = "Página 0 de 0";
   }
 
-
   function loadFile(file) {
     const targetFile = file || window.SuitePDF?.getSelectedFiles?.()?.[0] || null;
     if (!targetFile) return reset();
@@ -499,64 +539,7 @@ window.SuitePDF.UiEditor = (() => {
       renderPage();
     }
   }
-  // function loadFile(file) {
-  //   if (!file) return reset();
-  //   const isSame = currentFile && currentFile.name === file.name && currentFile.size === file.size;
-  //   if (!isSame) {
-  //     reset();
-  //     currentFile = file;
-  //   }
-  //   renderPage();
-  // }
-
-//   // Captura seleção/arraste de PDF mesmo se o app.js não chamar loadFile diretamente
-//   document.addEventListener("change", (e) => {
-//     if (e.target?.id === "fileInput" && e.target.files?.length > 0) {
-//       const pdf = Array.from(e.target.files).find(
-//         (f) => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf")
-//       );
-//       if (pdf) {
-//         currentFile = pdf;
-//         const panel = document.getElementById("panel-editor");
-//         if (panel && panel.style.display !== "none") loadFile(pdf);
-//       }
-//     }
-//   });
-
-//   document.addEventListener("drop", (e) => {
-//     if (e.dataTransfer?.files?.length > 0) {
-//       const pdf = Array.from(e.dataTransfer.files).find(
-//         (f) => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf")
-//       );
-//       if (pdf) {
-//         currentFile = pdf;
-//         const panel = document.getElementById("panel-editor");
-//         if (panel && panel.style.display !== "none") loadFile(pdf);
-//       }
-//     }
-//   });
-
-//   const observer = new MutationObserver(() => {
-//     const panel = document.getElementById("panel-editor");
-//     if (panel && panel.style.display !== "none" && currentFile && !baseImage) {
-//       renderPage();
-//     }
-//   });
-
-//   setTimeout(() => {
-//     const container = document.getElementById("panels-container") || document.body;
-//     observer.observe(container, { attributes: true, subtree: true, attributeFilter: ["style", "class"] });
-//   }, 500);
-
-//   function getAnnotationsMap() {
-//     return annotationsMap;
-//   }
-
-//   return { reset, loadFile, getAnnotationsMap };
-// })();
-
-// window.UiEditor = window.SuitePDF.UiEditor;
- // Escuta cliques nos botões da barra lateral para carregar o PDF já selecionado
+  // Escuta cliques nos botões da barra lateral para carregar o PDF já selecionado
   document.addEventListener("click", (e) => {
     const toolBtn = e.target.closest("[data-tool]");
     if (toolBtn && toolBtn.dataset.tool === "editor") {

@@ -102,5 +102,12 @@ window.SuitePDF.TOOLS = [
     nome: 'OCR (PDF Pesquisável)',
     titulo: 'OCR — Tornar PDF Pesquisável',
     descricao: 'Reconhece texto em documentos digitalizados e cria camada selecionável para Ctrl+F e tribunais.'
-  }
+  },
+  {
+  id: 'unlock',
+  icone: '🔓',
+  nome: 'Desbloquear PDF',
+  titulo: 'Desbloquear / Remover Senha do PDF',
+  descricao: 'Remove restrições de edição/impressão ou salva uma cópia sem senha de abertura.'
+}
 ];
