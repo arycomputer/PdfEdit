@@ -85,6 +85,12 @@ window.SuitePDF.ToolRunner = (() => {
       }, setStatus);
     },
 
+    unsign: ([firstFile], opts, setStatus) => {
+      if (!window.PdfUnsign) throw new Error("Módulo pdf-unsign.js não carregado.");
+      return PdfUnsign.removeDigitalSignatures(firstFile, opts, setStatus);
+    },
+
+
     extract: ([firstFile], opts, setStatus) =>
       PdfPages.rebuildPdfFromPageOrder(firstFile, UiThumbs.getKeptIndices(), opts, setStatus),
 

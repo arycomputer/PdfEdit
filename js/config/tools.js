@@ -109,5 +109,13 @@ window.SuitePDF.TOOLS = [
   nome: 'Desbloquear PDF',
   titulo: 'Desbloquear / Remover Senha do PDF',
   descricao: 'Remove restrições de edição/impressão ou salva uma cópia sem senha de abertura.'
+},
+{
+  id: 'unsign',
+  icone: '✂️',
+  nome: 'Remover Assinatura Digital',
+  titulo: 'Remover Assinatura Digital do PDF',
+  descricao: 'Remove certificados embutidos e bloqueios de assinatura para liberar o PDF.'
 }
+
 ];
